@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            margin: 0;
+            padding: 0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        body {
+            width: 320px;
+            padding: 20px;
+            font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #1a1a1a;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+        
+        .header {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+        
+        .title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffffff;
+            margin: 0 0 5px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .subtitle {
+            font-size: 14px;
+            color: #cccccc;
+            margin: 0;
+        }
+        
+        .toggle-btn {
+            position: relative;
+            overflow: visible !important;
+            width: 280px;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: normal;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-bottom: 15px;
+        }
+        
+        .toggle-btn.active {
+            background: #ffffff;
+            color: #000000;
+            font-weight: normal;
+            box-shadow: 0 2px 8px rgba(255, 255, 255, 0.2);
+        }
+        
+        .toggle-btn.inactive {
+            background: #333333;
+            color: #ffffff;
+            border: 1px solid #555555;
+        }
+        
+        .instructions {
+            background: transparent;
+            padding: 0;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #cccccc;
+            line-height: 1.6;
+            border: none;
+            margin-top: 15px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        
+        .instructions strong {
+            color: #ffffff;
+        }
+        
+        /* Hover border and moving animation */
+        .toggle-btn {
+            position: relative;
+            overflow: visible;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .toggle-btn:hover {
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+        
+        .moving-border {
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border-radius: 10px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        
+        .toggle-btn:hover .moving-border {
+            opacity: 1;
+        }
+        
+        .moving-dot {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+            animation: move-clockwise 2s linear infinite;
+        }
+        
+        @keyframes move-clockwise {
+            0% {
+                top: -2px;
+                left: 10%;
+                transform: translate(-50%, -50%);
+            }
+            25% {
+                top: 50%;
+                right: -2px;
+                left: auto;
+                transform: translate(50%, -50%);
+            }
+            50% {
+                bottom: -2px;
+                right: 10%;
+                top: auto;
+                left: auto;
+                transform: translate(50%, 50%);
+            }
+            75% {
+                left: -2px;
+                top: 50%;
+                right: auto;
+                bottom: auto;
+                transform: translate(-50%, -50%);
+            }
+            100% {
+                top: -2px;
+                left: 10%;
+                right: auto;
+                bottom: auto;
+                transform: translate(-50%, -50%);
+            }
+        }
+        
+        
+        
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1 class="title">
+            <img src="icon16.png" alt="Content Dissolver" style="width: 16px; height: 16px; margin-right: 8px; flex-shrink: 0;">
+            Content Dissolver
+        </h1>
+        <p class="subtitle">Hide content with particle magic</p>
+    </div>
+    
+    <button id="toggleBtn" class="toggle-btn inactive">
+        <div class="moving-border">
+            <div class="moving-dot"></div>
+        </div>
+        Dissolver: OFF
+    </button>
+    
+    <div class="instructions">
+        <strong>How to use:</strong><br>
+        1. Turn the dissolver on.<br>
+        2. Click any content you want to hide.<br>
+        3. Refresh the page to bring dissolved content back.<br>
+        4. Turn the dissolver off to interact with the page normally again.<br><br>
+        <strong>Best for:</strong> Ads, banners, and distractions.
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>
